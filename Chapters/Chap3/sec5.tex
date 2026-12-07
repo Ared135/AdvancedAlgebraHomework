@@ -1,0 +1,149 @@
+% !TEX root = ../../main.tex
+
+\renewcommand{\thesection}{3.5}
+
+\section{可逆矩阵}\label{sec:3.5}
+
+\begin{ex}{2}\label{ex:3.5.2}
+    设 \(\bm{P}\) 是可逆矩阵, 证明:
+    \[
+    (\bm{P}^{-1}\A\bm{P})^k=\bm{P}^{-1}\A^k\bm{P};\quad
+    \tr(\bm{P}^{-1}\A\bm{P})=\tr\A.
+    \]
+\end{ex}
+
+\begin{proof}
+    对于前者, 由矩阵乘法的结合律, 展开左式即为右式.
+
+    对于后者, 注意到对于任何矩阵 \(\A=(a_{ij})_{m\times n}\) 和 \(\B=(b_{ij})_{n\times m}\), 有
+    \begin{equation}
+        \tr(\A\B)=\sum_{i=1}^{m}\sum_{j=1}^{n}a_{ij}b_{ji}=\sum_{j=1}^{n}\sum_{i=1}^{m}b_{ji}a_{ij}=\tr(\B\A).
+        \label{eq:3.5.2-Commutation}
+    \end{equation}
+    由式~\eqref{eq:3.5.2-Commutation}, 有 \(\tr(\bm{P}^{-1}\A\bm{P})=\tr(\A\bm{P}\bm{P}^{-1})=\tr\A\).
+\end{proof}
+
+\begin{ex}{3}\label{ex:3.5.3}
+    设 \(\A=(a_{ij})\) 是 \(n\) 阶上三角矩阵, 证明: \(\A\) 可逆当且仅当 \(\A\) 的对角线元素均不为 \(0\);
+    此时, \(\A^{-1}\) 也是上三角矩阵, 且对角线元素依次为 \(a_{11}^{-1},a_{22}^{-1},\cdots,a_{nn}^{-1}\).
+\end{ex}
+
+\begin{proof}
+    \(\A\) 可逆当且仅当
+    \[
+    \det\A=\prod_{i=1}^{n}a_{ii}\neq0,
+    \]
+    即 \(A\) 的对角线元素均不为 \(0\).
+
+    此外, 设 \(M_{ij}\) 表示 \(\A(i\mid j)\) 的余子式 (\(i=1,2,\cdots,n;j=1,2,\cdots,n\)), 则有
+    \[
+    \adj{\A}(i\mid j)=(-1)^{i+j}M_{ji},\quad i>j.
+    \]
+    假设 \(M_{ji}\) 的展开式中存在非零项, 设为
+    \[
+    \prod_{k=1}^{n-1}a_{p_kq_k},
+    \]
+    其中
+    \begin{gather*}
+        \{p_1,p_2,\cdots,p_{n-1}\}=\{1,2,\cdots,n\}\setminus\{j\},\\
+        \{q_1,q_2,\cdots,q_{n-1}\}=\{1,2,\cdots,n\}\setminus\{i\},
+    \end{gather*}
+    则 \(a_{p_kq_k}\neq0\) (\(k=1,2,\cdots,n-1\)), 因此有 \(p_k\leq q_k\) (\(k=1,2,\cdots,n-1\)). 故
+    \[
+    \sum_{k=1}^{n}k-j=\sum_{k=1}^{n-1}p_k\leq\sum_{k=1}^{n-1}q_k=\sum_{k=1}^{n}k-i,
+    \]
+    即 \(i\leq j\), 矛盾. 因此 \(M_{ji}\) 的展开式中所有项均为 \(0\), 故
+    \[
+    \adj{\A}(i\mid j)=(-1)^{i+j}M_{ji}=0,\quad i>j.
+    \]
+    即 \(\adj{\A}\) 为上三角矩阵.
+    因此 \(\A^{-1}=|\A|^{-1}\adj{\A}\) 亦为上三角矩阵, 且其对角线元素
+    \begin{gather*}
+        \A^{-1}(i\mid i)=|\A|^{-1}\adj{\A}(i\mid i)=\left(\prod_{j=1}^{n}a_{jj}\right)^{-1}\cdot a_{ii}^{-1}\prod_{j=1}^{n}a_{jj}=a_{ii}^{-1},\\
+        i=1,2,\cdots,n.\qedhere
+    \end{gather*}
+\end{proof}
+
+\begin{ex}{5}\label{ex:3.5.5}
+    设矩阵
+    \[
+    \A=
+    \begin{pmatrix}
+        1 & 0 & 0\\
+        0 & -2 & 0\\
+        0 & 0 & 1
+    \end{pmatrix},
+    \]
+    矩阵 \(\B\) 满足 \(\adj{\A}\B\A=2\B\A-8\I\), 求 \(\B\).
+\end{ex}
+
+\begin{solution}
+    在等式两端同时右乘 \(\A^{-1}\) 有
+    \[
+    \adj{\A}\B=2\B-8\A^{-1},
+    \]
+    由矩阵加法的交换律和乘法的结合律可得
+    \[
+    (2\I-\adj{\A})\B=8\A^{-1},
+    \]
+    其中
+    \[
+    2\I-\adj{\A}=2\diag(1,1,1)-(-2)\diag\left(1,-\frac{1}{2},1\right)=\diag(4,1,4),
+    \]
+    可逆. 在等式两端同时左乘 \((2\I-\adj{\A})^{-1}\) 有
+    \begin{align*}
+        \B&=8(2\I-\adj{\A})^{-1}\A^{-1}\\
+        &=8\diag\left(\frac{1}{4},1,\frac{1}{4}\right)\diag\left(1,-\frac{1}{2},1\right)
+        =\diag(2,-4,2).\qedhere
+    \end{align*}
+\end{solution}
+
+\begin{ex}{7}\label{ex:3.5.7}
+    设 \(\A\) 是可逆矩阵且 \(\A\) 中每行元素之和都为 \(a\).
+    证明: \(a\neq0\) 且 \(\A^{-1}\) 中每行元素之和均为 \(a^{-1}\).
+\end{ex}
+
+\begin{proof}
+    设 \(\bm{1}\) 表示所有元素均为 \(1\) 的列, 则
+    \[
+    \A\bm{1}=a\bm{1}.
+    \]
+    由 \(\A\) 可逆, 在等式两端同时左乘 \(\A^{-1}\), 有
+    \[
+    \bm{1}=a\A^{-1}\bm{1}.
+    \]
+    假设 \(a=0\), 则 \(\bm{1}=\bm{0}\), 矛盾. 故 \(a\neq0\), 因此
+    \[
+    \A^{-1}\bm{1}=a^{-1}\bm{1},
+    \]
+    即 \(\A^{-1}\) 中每行元素之和均为 \(a^{-1}\).
+\end{proof}
+
+\begin{ex}{10}\label{ex:3.5.10}
+    设 \(\A\) 是 \(n\) 阶矩阵, \(f(x)\) 是多项式使得 \(f(\A)=0\).
+    若 \(f(b)\neq0\), 证明 \(\A-b\I\) 可逆, 并求其逆.
+\end{ex}
+
+\begin{solution}
+    设 \(f(x)=g(x)(x-b)+r(x)\), 其中 \(\deg r<1\), 由余式定理, 有 \(r(x)=f(b)\).
+    由矩阵乘法的结合律, 有
+    \[
+    f(\A)=g(\A)(\A-b\I)+f(b)\I,
+    \]
+    其中 \(f(\A)=0\). 由 \(f(b)\neq0\), 有
+    \[
+    -\frac{g(\A)}{f(b)}(\A-b\I)=\I,
+    \]
+    即
+    \[
+    (\A-b\I)^{-1}=-\frac{g(\A)}{f(b)},
+    \]
+    其中 \(g(x)\) 满足 \(f(x)=g(x)(x-b)+f(b)\). 特别地, 当
+    \[
+    f(x)=\sum_{i=0}^{m}a_ix^i
+    \]
+    时, 有
+    \[
+    g(x)=\sum_{i=1}^{m}\sum_{j=0}^{i-1}a_ib^{i-j-1}x^j.\qedhere
+    \]
+\end{solution}
