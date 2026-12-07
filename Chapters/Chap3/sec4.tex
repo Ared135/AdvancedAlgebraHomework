@@ -1,0 +1,98 @@
+% !TEX root = ../../main.tex
+
+\renewcommand{\thesection}{3.4}
+
+\section{方阵的行列式}\label{sec:3.4}
+
+\begin{ex}{2}\label{ex:3.4.2}
+    设 \(\A\) 是 \(m\) 阶矩阵, \(\B\) 是 \(n\) 阶矩阵, 证明:
+    \[
+    \begin{vmatrix}
+        \A & \bm{0}\\
+        \bm{C} & \B
+    \end{vmatrix}
+    =|\A||\B|;\quad
+    \begin{vmatrix}
+        \bm{0} & \A\\
+        \B & \bm{C}
+    \end{vmatrix}
+    =(-1)^{mn}|\A||\B|.
+    \]
+\end{ex}
+
+\begin{proof}
+    前者选取左式的前 \(k\) 行, 由 Laplace 定理即得右式.
+
+    后者选取左式的前 \(k\) 行, 由 Laplace 定理有
+    \[
+    \begin{vmatrix}
+        \bm{0} & \A\\
+        \B & \bm{C}
+    \end{vmatrix}
+    =(-1)^{1+2+\cdots+m+(n+1)+(n+2)+\cdots+(n+m)}|\A||\B|=(-1)^{mn}|\A||\B|.\qedhere
+    \]
+\end{proof}
+
+\begin{ex}{3}\label{ex:3.4.3}
+    证明奇数阶反对称矩阵的行列式等于 \(0\).
+\end{ex}
+
+\begin{proof}
+    设反对称矩阵 \(\A=(a_{ij})_{n\times n}\), 其中 \(n\) 为奇数, 注意到
+    \[
+    \det\A=\det\A^\rT=\det-\A=(-1)^n\det\A=-\det\A,
+    \]
+    故 \(\det\A=0\).
+\end{proof}
+
+\begin{ex}{4}\label{ex:3.4.4}
+    证明: 对于任意矩阵 \(\A\), 均有 \(\det(\A^\rH\A)\geq0\).
+\end{ex}
+
+\begin{proof}
+    设 \(\A\) 为 \(m\times n\) 矩阵. 若 \(m=n\), 有
+    \begin{align}
+        \det(\A^\rH\A)&=\det\A^\rH\det\A=\det\conj{\A}^\rT\det\A\notag\\
+        &=\det\conj{\A}\det\A=\conj{\det\A}\det\A=|\det\A|^2\geq0.\label{eq:3.4.4-SqrMatrix}
+    \end{align}
+
+    若 \(m>n\), 由 Binet-Cauchy 公式及式~\eqref{eq:3.4.4-SqrMatrix}, 有
+    \begin{align*}
+        \det(\A^\rH\A)&=\sum_{
+            \substack{
+                \mu\subseteq\{1,2,\cdots,m\}\\
+                |\mu|=n
+            }
+        }\det\A^\rH(\all\mid\mu)\det\A(\mu\mid\all)\\
+        &=\sum_{
+            \substack{
+                \mu\subseteq\{1,2,\cdots,m\}\\
+                |\mu|=n
+            }
+        }\det(\A(\mu\mid\all))^\rH\det\A(\mu\mid\all)\\
+        &=\sum_{
+            \substack{
+                \mu\subseteq\{1,2,\cdots,m\}\\
+                |\mu|=n
+            }
+        }|\det\A(\mu\mid\all)|^2\geq0.
+    \end{align*}
+    
+    若 \(m<n\), 有
+    \begin{align*}
+        \det(\A^\rH\A)&=\det\left(\psmallmatrix{\A^\rH & \bm{0}}_{n\times n}
+        \begin{pmatrix}
+            \A\\
+            \bm{0}
+        \end{pmatrix}
+        _{n\times n}\right)=\vsmallmatrix{\A^\rH & \bm{0}}_{n\times n}
+        \begin{vmatrix}
+            \A\\
+            \bm{0}
+        \end{vmatrix}
+        _{n\times n}\\
+        &=0\cdot0=0.
+    \end{align*}
+
+    综上, \(\det(\A^\rH\A)\geq0\).
+\end{proof}
