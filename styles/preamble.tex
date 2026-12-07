@@ -14,13 +14,21 @@
 \newtheorem{lemma}{引理}
 
 \ExplSyntaxOn
-\seq_new:N \l_vsmallmatrix_items_seq
+\seq_new:N \l_smallmatrix_items_seq
 \NewDocumentCommand{\vsmallmatrix}{m}
 {
     \group_begin:
-    \seq_set_split:Nnn \l_vsmallmatrix_items_seq {&} {#1}
-    \seq_set_map:NNn \l_vsmallmatrix_items_seq \l_vsmallmatrix_items_seq {\mathord{##1}}
-    \left|\,\seq_use:Nn \l_vsmallmatrix_items_seq {\quad}\,\right|
+    \seq_set_split:Nnn \l_smallmatrix_items_seq {&} {#1}
+    \seq_set_map:NNn \l_smallmatrix_items_seq \l_smallmatrix_items_seq {\mathord{##1}}
+    \left|\,\seq_use:Nn \l_smallmatrix_items_seq {\quad}\,\right|
+    \group_end:
+}
+\NewDocumentCommand{\psmallmatrix}{m}
+{
+    \group_begin:
+    \seq_set_split:Nnn \l_smallmatrix_items_seq {&} {#1}
+    \seq_set_map:NNn \l_smallmatrix_items_seq \l_smallmatrix_items_seq {\mathord{##1}}
+    \left(\,\seq_use:Nn \l_smallmatrix_items_seq {\quad}\,\right)
     \group_end:
 }
 \ExplSyntaxOff
@@ -43,6 +51,10 @@
 \newcommand{\Z}{\mathbb{Z}}
 \newcommand{\Q}{\mathbb{Q}}
 \newcommand{\C}{\mathbb{C}}
+\newcommand{\A}{\bm{A}}
+\newcommand{\B}{\bm{B}}
+\newcommand{\rT}{\mathrm{T}}
+\newcommand{\rH}{\mathrm{H}}
 \newcommand{\vecalpha}{\bm{\alpha}}
 \newcommand{\vecbeta}{\bm{\beta}}
 \newcommand{\vecgamma}{\bm{\gamma}}
@@ -50,5 +62,8 @@
 \newcommand{\br}[1]{\left[#1\right]}
 \newcommand{\cb}[1]{\left\{#1\right\}}
 \newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\conj}[1]{\overline{#1}}
 
 \DeclareMathOperator{\lt}{lt}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}

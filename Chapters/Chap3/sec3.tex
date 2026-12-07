@@ -1,0 +1,124 @@
+% !TEX root = ../../main.tex
+
+\renewcommand{\thesection}{3.3}
+
+\section{转置与特殊矩阵}\label{sec:3.3}
+
+\begin{ex}{3}\label{ex:3.3.3}
+    设 \(\A\) 是对角矩阵且 \(\A\) 的对角线元素互不相同. 证明:
+    与 \(\A\) 可换的矩阵必为对角矩阵.
+\end{ex}
+
+\begin{proof}
+    设 \(\A=\diag(a_1,a_2,\cdots,a_n),\B=(b_{ij})_{n\times n}\), 且 \(\A\B=\B\A\). 有
+    \[
+    (a_ib_{ij})_{n\times n}=\A\B=\B\A=(a_jb_{ij})_{n\times n}.
+    \]
+    因此,
+    \[
+    b_{ij}(a_i-a_j)=0,\quad i=1,2,\cdots,n,\quad j=1,2,\cdots,n.
+    \]
+    而 \(a_1,a_2,\cdots,a_n\) 互不相同, 故当 \(i\neq j\) 时, 有
+    \[
+    b_{ij}=0,
+    \]
+    即 \(\B\) 为对角矩阵.
+\end{proof}
+
+\begin{ex}{7}\label{ex:3.3.7}
+    设 \(\A\) 是上三角矩阵, 并且是正规矩阵. 证明 \(\A\) 是对角矩阵.
+\end{ex}
+
+\begin{proof}
+    设 \(\A\) 为 \(n\) 阶矩阵.
+    当 \(n=1\), 任意 \(1\) 阶矩阵均为上三角矩阵, 为正规矩阵, 也为对角矩阵.
+
+    当 \(n=k\) (\(k\in\N^*\)), 假设任意为正规矩阵的 \(n\) 阶上三角矩阵均为对角矩阵, 则当 \(n=k+1\) 时,
+    设 \(\vecalpha=\psmallmatrix{a_1 & a_2 & \cdots & a_{n-1}}^\rT, \A=
+    \begin{pmatrix}
+        \B & \vecalpha\\
+        \bm{0} & a_n
+    \end{pmatrix}
+    \), 其中 \(\B\) 为上三角矩阵, 则
+    \begin{gather*}
+        \A^\rH=
+        \begin{pmatrix}
+            \B^\rH & \bm{0}\\
+            \vecalpha^\rH & \conj{a_n}
+        \end{pmatrix},\\
+        \begin{pmatrix}
+            \B\B^\rH+\vecalpha\vecalpha^\rH & \conj{a_n}\vecalpha\\
+            \conj{a_n}\vecalpha^\rH & |a_n|^2
+        \end{pmatrix}
+        =\A\A^\rH=\A^\rH\A=
+        \begin{pmatrix}
+            \B^\rH\B & \B^\rH\vecalpha\\
+            \vecalpha^\rH\B & \vecalpha^\rH\vecalpha+|a_n|^2
+        \end{pmatrix}.
+    \end{gather*}
+    一方面有 \(\vecalpha^\rH\vecalpha+|a_n|^2=|a_n|^2\), 即有
+    \[
+    \sum_{i=1}^{n-1}|a_i|^2=\vecalpha^\rH\vecalpha=0,
+    \]
+    故 \(a_1=a_2=\cdots=a_{n-1}=0\), 即 \(\vecalpha=\bm{0}\). 另一方面有
+    \[
+    \B\B^\rH=\B\B^\rH+\vecalpha\vecalpha^\rH=\B^\rH\B,
+    \]
+    故 \(\B\) 为同时为正规矩阵和上三角矩阵的 \(n-1=k\) 阶矩阵, 故 \(\B\) 为对角矩阵. 因此
+    \[
+    \A=
+    \begin{pmatrix}
+        \B & \vecalpha\\
+        \bm{0} & a_n
+    \end{pmatrix}
+    =
+    \begin{pmatrix}
+        \B & \bm{0}\\
+        \bm{0} & a_n
+    \end{pmatrix},
+    \]
+    为对角矩阵.
+    
+    由数学归纳法, 任意为正规矩阵的上三角矩阵均为对角矩阵.
+\end{proof}
+
+\begin{ex}{16}\label{ex:3.3.16}
+    设 \(\A\) 是任意矩阵, 且 \(\tr \A\A^\rH=0\), 证明 \(\A=\bm{0}\).
+\end{ex}
+
+\begin{proof}
+    设 \(\A=\psmallmatrix{\vecalpha_1 & \vecalpha_2 & \cdots & \vecalpha_n}^\rT=(a_{ij})_{n\times n}\).
+    注意到
+    \[
+    \tr \A\A^\rH=\sum_{i=1}^{n}\vecalpha_i\vecalpha_i^\rH=\sum_{i=1}^{n}\sum_{j=1}^{m}|a_{ij}|^2=0,
+    \]
+    故 \(\A=0\).
+\end{proof}
+
+\begin{ex}{18}\label{ex:3.3.18}
+    设 \(\A\) 为 \(n\) 阶矩阵, 证明 \(\A\) 是反对称矩阵当且仅当对任意 \(n\) 元列 \(\vecalpha\) 均有 \(\vecalpha^\rT\A\vecalpha=0\).
+\end{ex}
+
+\begin{proof}
+    充分性. 设 \(\A=(a_{ij})_{n\times n}\).
+    先取 \(\vecalpha=\psmallmatrix{\delta_{i1} & \delta_{i2} & \cdots & \delta_{in}}^\rT\) (\(i=1,2,\cdots,n\)), 有
+    \[
+    \vecalpha^\rT\A\vecalpha=\psmallmatrix{a_{i1} & a_{i2} & \cdots & a_{in}}\vecalpha=a_{ii}=0;
+    \]
+    再取 \(\vecalpha=\psmallmatrix{\delta_{i1}+\delta_{j1} & \delta_{i2}+\delta_{j2} & \cdots & \delta_{in}+\delta_{jn}}^\rT\)
+    (\(i=2,3,\cdots,n\); \(j=1,2,\allowbreak\cdots,i-1\)), 有
+    \begin{align*}
+        \vecalpha^\rT\A\vecalpha&=\psmallmatrix{a_{i1}+a_{j1} & a_{i2}+a_{j2} & \cdots & a_{in}+a_{jn}}\vecalpha\\
+        &=a_{ii}+a_{ij}+a_{ji}+a_{jj}=a_{ij}+a_{ji}=0.
+    \end{align*}
+    故 \(\A\) 为反对称矩阵.
+
+    必要性. 设 \(\A=(a_{ij})_{n\times n}\) 为反对称矩阵, 任取 \(\vecalpha=\psmallmatrix{p_1 & p_2 & \cdots & p_n}^\rT\). 则
+    \begin{align*}
+        2\vecalpha^\rT\A\vecalpha
+        &=2\psmallmatrix{\sum_{i=1}^{n}p_ia_{i1} & \sum_{i=1}^{n}p_ia_{i2} & \cdots & \sum_{i=1}^{n}p_ia_{in}}\vecalpha\\
+        &=\sum_{i=1}^{n}\sum_{j=1}^{n}p_ip_ja_{ij}+\sum_{i=1}^{n}\sum_{j=1}^{n}p_jp_ia_{ji}\\
+        &=\sum_{i=1}^{n}\sum_{j=1}^{n}p_ip_j(a_{ij}+a_{ji})=0.
+    \end{align*}
+    故 \(\vecalpha^\rT A\vecalpha=0\).
+\end{proof}
