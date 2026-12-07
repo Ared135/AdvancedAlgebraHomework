@@ -1,0 +1,120 @@
+% !TEX root = ../../main.tex
+
+\renewcommand{\thesection}{2.4}
+
+\section{Cramer 法则}\label{sec:2.4}
+
+\begin{ex}{1}\label{ex:2.4.1}
+    解线性方程组
+    \[
+    \begin{cases}
+        ax+by=c,\\
+        bz+cx=a,\\
+        cy+az=b,
+    \end{cases}
+    (abc\neq0).
+    \]
+\end{ex}
+
+\begin{solution}
+    令
+    \begin{gather*}
+        D=
+        \begin{vmatrix}
+            a & b & 0\\
+            c & 0 & b\\
+            0 & c & a
+        \end{vmatrix}
+        =-2abc,\\
+        D_1=
+        \begin{vmatrix}
+            c & b & 0\\
+            a & 0 & b\\
+            b & c & a
+        \end{vmatrix}
+        =b(b^2-c^2-a^2),\\
+        D_2=
+        \begin{vmatrix}
+            a & c & 0\\
+            c & a & b\\
+            0 & b & a
+        \end{vmatrix}
+        =a(a^2-b^2-c^2),\\
+        D_3=
+        \begin{vmatrix}
+            a & b & c\\
+            c & 0 & a\\
+            0 & c & b
+        \end{vmatrix}
+        =c(c^2-a^2-b^2),
+    \end{gather*}
+    由 Cramer 法则, 有
+    \begin{gather*}
+        x=D_1/D=(c^2+a^2-b^2)/2ca,\\
+        y=D_2/D=(b^2+c^2-a^2)/2bc,\\
+        z=D_3/D=(a^2+b^2-c^2)/2ab.\qedhere
+    \end{gather*}
+\end{solution}
+
+\begin{ex}{2}\label{ex:2.4.2}
+    设 \(a_1,a_2,\cdots,a_n\) 是互不相同的数, \(b_1,b_2,\cdots,b_n\) 是任意一组给定的数.
+    证明: 存在唯一一个次数小于 \(n\) 的多项式 \(f(x)\) 使得 \(f(a_i)=b_i\), \(i=1,2,\cdots,n\).
+\end{ex}
+
+\begin{proof}
+    设满足条件的多项式 \(f(x)=p_0+p_1x+p_2x^2+\cdots+p_{n-1}x^{n-1}\), 则其各项系数满足线性方程组
+    \[
+    \begin{cases}
+        p_0+a_1p_1+a_1^2p_2+\cdots+a_1^{n-1}p_{n-1}=b_1,\\
+        p_0+a_2p_1+a_2^2p_2+\cdots+a_2^{n-1}p_{n-1}=b_2,\\
+        \cdots\\
+        p_0+a_np_1+a_n^2p_2+\cdots+a_n^{n-1}p_{n-1}=b_n.
+    \end{cases}
+    \]
+    其系数方程组
+    \[
+    D=
+    \begin{vmatrix}
+        1 & a_1 & a_1^2 & \cdots & a_1^{n-1}\\
+        1 & a_2 & a_2^2 & \cdots & a_2^{n-1}\\
+        \vdots & \vdots & \vdots & \ddots & \vdots\\
+        1 & a_n & a_n^2 & \cdots & a_n^{n-1}
+    \end{vmatrix}
+    \]
+    为 Vandermonde 行列式, 故
+    \[
+    D=\prod_{1\leq i<j\leq n}(a_j-a_i)\neq0.
+    \]
+    因此该线性方程组有唯一解, 即满足条件的多项式有且仅有一个.
+\end{proof}
+
+\begin{ex}{3}\label{ex:2.4.3}
+    判断下述方程组有无解. 若有解, 求解的组数.
+    \[
+    \begin{cases}
+        x_1+4x_2+9x_3=b_1,\\
+        x_1+8x_2+27x_3=b_2,\\
+        x_1+16x_2+81x_3=b_3.
+    \end{cases}
+    \]
+\end{ex}
+
+\begin{solution}
+    该方程组的系数行列式为
+    \[
+    D=
+    \begin{vmatrix}
+        1 & 4 & 9\\
+        1 & 8 & 27\\
+        1 & 16 & 81
+    \end{vmatrix}
+    =36
+    \begin{vmatrix}
+        1 & 1 & 1\\
+        1 & 2 & 3\\
+        1 & 4 & 9
+    \end{vmatrix}
+    =72\neq0
+    \]
+    故该方程组有唯一解.
+\end{solution}
